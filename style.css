@@ -1,0 +1,684 @@
+/* ===================================
+   ArtLoop Studio - CSS Styles
+   =================================== */
+
+/* --- Базові налаштування --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #FFE8DF;
+    color: #000000;
+    line-height: 1.6;
+}
+
+/* --- Обмежуємо ширину сайту --- */
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    min-height: 100vh;
+}
+
+/* ===================================
+   HEADER
+   =================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #FFD9BF;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #C45824;
+    letter-spacing: 1px;
+}
+
+.nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav a:hover {
+    color: #C45824;
+}
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #C45824;
+    transition: width 0.3s ease;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+.cart {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #C45824;
+    color: #FFFFFF;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cart:hover {
+    background-color: #a84a1e;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(196, 88, 36, 0.4);
+}
+
+.cart-icon {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+}
+
+/* ===================================
+   HERO SECTION
+   =================================== */
+.hero {
+    min-height: 500px;
+    background-image: url('img/fox-banner.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    padding: 60px 40px;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #FFFFFF;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ===================================
+   BUTTONS
+   =================================== */
+.btn {
+    background-color: #C45824;
+    color: #FFFFFF;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    background-color: #a84a1e;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(196, 88, 36, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-small {
+    background-color: #C45824;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.btn-small:hover {
+    background-color: #a84a1e;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(196, 88, 36, 0.3);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ===================================
+   ABOUT SECTION
+   =================================== */
+.about {
+    display: flex;
+    align-items: center;
+    padding: 60px 40px;
+    gap: 50px;
+    background-color: #FFFFFF;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 350px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.02);
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    font-size: 16px;
+    color: #555555;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.features {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background-color: #FDF5E6;
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #333333;
+    transition: transform 0.3s ease;
+    min-width: 80px;
+}
+
+.feature-item:hover {
+    transform: translateY(-3px);
+}
+
+.feature-icon {
+    font-size: 35px;
+    filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2800%) hue-rotate(345deg) brightness(95%) contrast(88%);
+}
+
+/* ===================================
+   GALLERY SECTION
+   =================================== */
+.gallery {
+    padding: 60px 40px;
+    background-color: #FDF5E6;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.gallery-header h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #000000;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.gallery-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: #C45824;
+    border-radius: 2px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.product-card {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    background-color: #f5f5f5;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 5px;
+}
+
+.product-desc {
+    font-size: 14px;
+    color: #777777;
+    margin-bottom: 15px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #C45824;
+}
+
+/* ===================================
+   ORDER FORM SECTION
+   =================================== */
+.order-section {
+    display: flex;
+    padding: 60px 40px;
+    gap: 50px;
+    background-color: #FFFFFF;
+}
+
+.order-text {
+    flex: 1;
+}
+
+.order-text h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 15px;
+}
+
+.order-text p {
+    font-size: 16px;
+    color: #555555;
+    line-height: 1.6;
+}
+
+.order-form {
+    flex: 1.5;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.order-form input,
+.order-form textarea {
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #fafafa;
+}
+
+.order-form input:focus,
+.order-form textarea:focus {
+    border-color: #C45824;
+    box-shadow: 0 0 0 3px rgba(196, 88, 36, 0.1);
+    background-color: #ffffff;
+}
+
+.order-form textarea {
+    grid-column: span 2;
+    height: 100px;
+    resize: none;
+}
+
+.order-form button {
+    grid-column: span 2;
+    background-color: #C45824;
+    color: #FFFFFF;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 25px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.order-form button:hover {
+    background-color: #a84a1e;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(196, 88, 36, 0.4);
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    background-color: #C45824;
+    color: #FFFFFF;
+    padding: 50px 40px;
+    gap: 40px;
+}
+
+.footer-col {
+    flex: 1;
+}
+
+.footer-col h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* Контакти */
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateX(5px);
+}
+
+.contact-icon {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+}
+
+/* Соцмережі */
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.social-item:hover {
+    transform: translateX(5px);
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+}
+
+.footer-col p {
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+.map-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+}
+
+.map-container iframe {
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Копірайт */
+.copyright {
+    text-align: center;
+    padding: 20px 40px;
+    background-color: #b35626;
+    color: #ffffff;
+    font-size: 12px;
+    opacity: 0.8;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hero-content h1 {
+        font-size: 36px;
+    }
+    
+    .about-text h2,
+    .gallery-header h2,
+    .order-text h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+    
+    .nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .hero {
+        flex-direction: column-reverse;
+        padding: 40px 20px;
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .hero-content h1 {
+        font-size: 28px;
+    }
+    
+    .hero-content p {
+        font-size: 16px;
+    }
+    
+    .hero-image img {
+        height: 250px;
+    }
+    
+    .about {
+        flex-direction: column;
+        padding: 40px 20px;
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .about-image img {
+        max-width: 100%;
+        height: 250px;
+    }
+    
+    .features {
+        justify-content: center;
+    }
+    
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .order-section {
+        flex-direction: column;
+        padding: 40px 20px;
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .order-form {
+        grid-template-columns: 1fr;
+    }
+    
+    .order-form textarea,
+    .order-form button {
+        grid-column: span 1;
+    }
+    
+    .footer {
+        flex-direction: column;
+        padding: 40px 20px;
+        text-align: center;
+    }
+    
+    .map-container {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 20px;
+    }
+    
+    .nav a {
+        font-size: 13px;
+        margin: 0 5px;
+    }
+    
+    .hero-content h1 {
+        font-size: 24px;
+    }
+    
+    .about-text h2,
+    .gallery-header h2,
+    .order-text h2 {
+        font-size: 26px;
+    }
+    
+    .feature-item {
+        font-size: 13px;
+        padding: 10px 15px;
+    }
+}
